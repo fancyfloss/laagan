@@ -1,0 +1,801 @@
+import { useState, useEffect } from "react";
+
+const destinations = [
+  {
+    region: "Bay Area, California",
+    vibe: "Museums, hikes & hidden gems",
+    places: ["Golden Gate Park", "Mount Tamalpais", "Point Reyes", "Oakland First Fridays", "Ferry Building"],
+    img: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=700&q=80",
+    color: "#1B6B93",
+  },
+  {
+    region: "Spain",
+    vibe: "Tapas crawls, architecture & late nights",
+    places: ["Madrid", "Barcelona", "Seville", "Valencia", "Bilbao", "San Sebastián"],
+    img: "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=700&q=80",
+    color: "#E8734A",
+  },
+  {
+    region: "South America",
+    vibe: "Solo adventures, culture & wild trails",
+    places: ["São Paulo", "Buenos Aires", "Rio de Janeiro", "Patagonia", "Santiago"],
+    img: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=700&q=80",
+    color: "#4CAF82",
+  },
+  {
+    region: "Southeast Asia",
+    vibe: "Island life, street food & warm people",
+    places: ["Philippines", "Samal Island", "Siargao", "Palawan"],
+    img: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=700&q=80",
+    color: "#2196F3",
+  },
+];
+
+const blogPosts = [
+  { title: "My First F1 Race in Qatar: What It's Actually Like as a Fan", cat: "F1 Travel", time: "8 min", icon: "🏎️" },
+  { title: "The Best Free Museums in San Francisco (Yes, Really Free)", cat: "Bay Area", time: "5 min", icon: "🎨" },
+  { title: "Madrid to San Sebastián: A Budget Spain Itinerary", cat: "Spain", time: "12 min", icon: "🇪🇸" },
+  { title: "Solo in Patagonia: What I Spent, What I'd Skip, What Changed Me", cat: "South America", time: "10 min", icon: "🏔️" },
+  { title: "How to Eat Your Way Through a New City Without Going Broke", cat: "Food & Culture", time: "6 min", icon: "🍜" },
+];
+
+const activities = [
+  { name: "Hiking", icon: "⛰️", desc: "Trail guides & summit tips" },
+  { name: "Cycling", icon: "🚲", desc: "City rides & scenic routes" },
+  { name: "Food & Culture", icon: "🍽️", desc: "Local eats & experiences" },
+  { name: "F1 Races", icon: "🏁", desc: "Fan travel stories" },
+  { name: "Museums & Art", icon: "🖼️", desc: "Curated culture guides" },
+  { name: "Budget Travel", icon: "✈️", desc: "See more, spend less" },
+];
+
+export default function LaagaanSite() {
+  const [loaded, setLoaded] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredDest, setHoveredDest] = useState(null);
+  const [email, setEmail] = useState("");
+  const [joined, setJoined] = useState(false);
+
+  useEffect(() => {
+    setTimeout(() => setLoaded(true), 100);
+  }, []);
+
+  const scrollTo = (id) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <div style={{
+      fontFamily: "'Source Serif 4', Georgia, serif",
+      background: "#FAFCFF",
+      color: "#1A1D2B",
+      minHeight: "100vh",
+      overflowX: "hidden",
+    }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,300;1,6..12,400&family=Sora:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+          --bg: #FAFCFF;
+          --text: #1A1D2B;
+          --blue: #1565C0;
+          --blue-light: #E3F0FF;
+          --blue-bright: #2196F3;
+          --blue-deep: #0D47A1;
+          --coral: #E8734A;
+          --teal: #00897B;
+          --warm-gray: #6B6E7B;
+          --muted: #8E919E;
+          --serif: 'Source Serif 4', Georgia, serif;
+          --sans: 'Nunito Sans', sans-serif;
+          --display: 'Sora', sans-serif;
+        }
+
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(28px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes slideRight {
+          from { opacity: 0; transform: translateX(-20px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.6; }
+        }
+
+        .label {
+          font-family: var(--display);
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+        }
+
+        .nav-btn {
+          font-family: var(--sans);
+          font-size: 13px;
+          font-weight: 500;
+          color: var(--text);
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 6px 2px;
+          position: relative;
+          transition: color 0.3s;
+        }
+        .nav-btn:hover { color: var(--blue); }
+        .nav-btn::after {
+          content: '';
+          position: absolute;
+          bottom: 0; left: 50%;
+          width: 0; height: 2px;
+          background: var(--blue);
+          transition: all 0.3s;
+          transform: translateX(-50%);
+          border-radius: 1px;
+        }
+        .nav-btn:hover::after { width: 100%; }
+
+        .btn-primary {
+          font-family: var(--display);
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+          padding: 14px 32px;
+          background: var(--blue);
+          color: #fff;
+          border: none;
+          border-radius: 50px;
+          cursor: pointer;
+          transition: all 0.35s ease;
+          box-shadow: 0 4px 16px rgba(21, 101, 192, 0.25);
+        }
+        .btn-primary:hover {
+          background: var(--blue-deep);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 24px rgba(21, 101, 192, 0.35);
+        }
+
+        .btn-secondary {
+          font-family: var(--display);
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+          padding: 14px 32px;
+          background: transparent;
+          color: var(--blue);
+          border: 2px solid var(--blue);
+          border-radius: 50px;
+          cursor: pointer;
+          transition: all 0.35s ease;
+        }
+        .btn-secondary:hover {
+          background: var(--blue-light);
+        }
+
+        .dest-card {
+          border-radius: 16px;
+          overflow: hidden;
+          position: relative;
+          cursor: pointer;
+          transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .dest-card:hover { transform: translateY(-6px); }
+        .dest-card:hover img { transform: scale(1.06); }
+        .dest-card img {
+          transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .activity-pill {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 16px 24px;
+          background: #fff;
+          border: 1px solid rgba(21, 101, 192, 0.08);
+          border-radius: 16px;
+          cursor: pointer;
+          transition: all 0.3s;
+        }
+        .activity-pill:hover {
+          border-color: var(--blue);
+          background: var(--blue-light);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 24px rgba(21, 101, 192, 0.08);
+        }
+
+        .blog-card {
+          padding: 24px;
+          background: #fff;
+          border-radius: 16px;
+          border: 1px solid rgba(21, 101, 192, 0.06);
+          cursor: pointer;
+          transition: all 0.35s;
+        }
+        .blog-card:hover {
+          border-color: var(--blue);
+          transform: translateY(-3px);
+          box-shadow: 0 12px 32px rgba(21, 101, 192, 0.08);
+        }
+        .blog-card:hover .blog-read { color: var(--blue); }
+
+        .email-input {
+          font-family: var(--sans);
+          font-size: 15px;
+          padding: 14px 20px;
+          border: 2px solid rgba(21, 101, 192, 0.15);
+          background: rgba(255,255,255,0.8);
+          color: var(--text);
+          border-radius: 50px;
+          outline: none;
+          width: 300px;
+          transition: border-color 0.3s;
+        }
+        .email-input:focus { border-color: var(--blue); }
+        .email-input::placeholder { color: #B0B3BE; }
+
+        .mobile-menu {
+          position: fixed;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background: rgba(250, 252, 255, 0.98);
+          backdrop-filter: blur(20px);
+          z-index: 998;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 24px;
+        }
+
+        .logo-text {
+          font-family: var(--display);
+          font-size: 22px;
+          font-weight: 700;
+          color: var(--blue);
+          cursor: pointer;
+          letter-spacing: -0.5px;
+        }
+        .logo-text span {
+          color: var(--coral);
+        }
+
+        .marquee-wrap {
+          overflow: hidden;
+          border-top: 1px solid rgba(21,101,192,0.06);
+          border-bottom: 1px solid rgba(21,101,192,0.06);
+          padding: 14px 0;
+          background: var(--blue-light);
+        }
+        .marquee-track {
+          display: flex;
+          animation: marquee 35s linear infinite;
+          white-space: nowrap;
+        }
+        @keyframes marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 768px) {
+          .desktop-nav { display: none !important; }
+          .hamburger { display: flex !important; }
+          .hero-layout { flex-direction: column !important; text-align: center !important; }
+          .hero-img-col { width: 100% !important; height: 300px !important; }
+          .dest-grid { grid-template-columns: 1fr 1fr !important; }
+          .activities-grid { grid-template-columns: 1fr 1fr !important; }
+          .blog-grid { grid-template-columns: 1fr !important; }
+          .about-layout { grid-template-columns: 1fr !important; }
+          .footer-cols { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
+          .sec { padding: 56px 20px !important; }
+          .email-row { flex-direction: column !important; align-items: stretch !important; }
+          .email-input { width: 100% !important; }
+          .hero-title { font-size: 36px !important; }
+          .stats-row { justify-content: center !important; }
+          .blog-extra { flex-direction: column !important; }
+        }
+        @media (max-width: 480px) {
+          .dest-grid { grid-template-columns: 1fr !important; }
+          .activities-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+
+      {/* ══ NAV ══ */}
+      <nav style={{
+        position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+        padding: "16px 40px",
+        display: "flex", justifyContent: "space-between", alignItems: "center",
+        background: "rgba(250, 252, 255, 0.9)",
+        backdropFilter: "blur(20px)",
+        borderBottom: "1px solid rgba(21,101,192,0.06)",
+      }}>
+        <div className="logo-text">
+          laagan<span>.</span>
+        </div>
+
+        <div className="desktop-nav" style={{ display: "flex", gap: "28px", alignItems: "center" }}>
+          {[["destinations","Destinations"],["activities","What I Love"],["guides","Blog"],["about","About"]].map(([id, l]) => (
+            <button key={id} className="nav-btn" onClick={() => scrollTo(id)}>{l}</button>
+          ))}
+          <button className="btn-primary" style={{ padding: "10px 24px", fontSize: "12px" }} onClick={() => scrollTo("community")}>
+            Join the Community
+          </button>
+        </div>
+
+        <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} style={{
+          display: "none", flexDirection: "column", gap: "5px",
+          background: "none", border: "none", cursor: "pointer", zIndex: 999,
+        }}>
+          {[0,1,2].map(i => (
+            <div key={i} style={{
+              width: 22, height: 2, background: "var(--blue)", borderRadius: "2px",
+              transition: "all 0.3s",
+              ...(menuOpen && i === 0 ? { transform: "rotate(45deg) translate(4px, 4px)" } : {}),
+              ...(menuOpen && i === 1 ? { opacity: 0 } : {}),
+              ...(menuOpen && i === 2 ? { transform: "rotate(-45deg) translate(4px, -4px)" } : {}),
+            }} />
+          ))}
+        </button>
+      </nav>
+
+      {menuOpen && (
+        <div className="mobile-menu">
+          {[["destinations","Destinations"],["activities","What I Love"],["guides","Blog"],["about","About"],["community","Join Us"]].map(([id, l], i) => (
+            <button key={id} className="nav-btn" style={{
+              fontSize: "20px",
+              animation: `slideRight 0.3s ease ${i * 0.06}s both`,
+            }} onClick={() => scrollTo(id)}>{l}</button>
+          ))}
+        </div>
+      )}
+
+      {/* ══ HERO ══ */}
+      <section style={{ padding: "120px 40px 60px", maxWidth: "1160px", margin: "0 auto" }}>
+        <div className="hero-layout" style={{
+          display: "flex", gap: "48px", alignItems: "center",
+        }}>
+          <div style={{
+            flex: 1,
+            opacity: loaded ? 1 : 0,
+            animation: loaded ? "fadeUp 0.6s ease both" : "none",
+          }}>
+            <div style={{
+              display: "inline-flex", alignItems: "center", gap: "8px",
+              background: "var(--blue-light)", padding: "8px 16px", borderRadius: "50px",
+              marginBottom: "24px",
+            }}>
+              <span style={{ fontSize: "14px" }}>🌏</span>
+              <span style={{
+                fontFamily: "var(--sans)", fontSize: "12px", fontWeight: 600,
+                color: "var(--blue)", letterSpacing: "0.5px",
+              }}>for the ones who can't sit still</span>
+            </div>
+
+            <h1 className="hero-title" style={{
+              fontFamily: "var(--display)",
+              fontSize: "clamp(40px, 5.5vw, 58px)",
+              fontWeight: 700,
+              lineHeight: 1.1,
+              letterSpacing: "-1.5px",
+              marginBottom: "20px",
+              color: "var(--text)",
+            }}>
+              <span style={{
+                background: "linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 50%, var(--teal) 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}>laagan</span>
+              <span style={{ color: "var(--coral)" }}>.</span>
+            </h1>
+
+            <p style={{
+              fontFamily: "var(--serif)", fontSize: "20px", fontWeight: 300,
+              fontStyle: "italic", color: "var(--warm-gray)",
+              marginBottom: "8px",
+            }}>
+              /la·á·gan/ — <span style={{ color: "var(--blue)" }}>one who's always out exploring</span>
+            </p>
+
+            <p style={{
+              fontFamily: "var(--sans)", fontSize: "16px", fontWeight: 300,
+              lineHeight: 1.75, color: "var(--warm-gray)",
+              maxWidth: "480px", marginBottom: "32px", marginTop: "20px",
+            }}>
+              A community for curious travelers who want to see the world, try the food, 
+              walk the trails, and experience the culture — without breaking the bank. 
+              Real stories. Real tips. Real budgets.
+            </p>
+
+            <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+              <button className="btn-primary" onClick={() => scrollTo("community")}>Join the Community →</button>
+              <button className="btn-secondary" onClick={() => scrollTo("guides")}>Read the Blog</button>
+            </div>
+          </div>
+
+          <div className="hero-img-col" style={{
+            width: "440px", height: "520px", borderRadius: "24px", overflow: "hidden",
+            position: "relative", flexShrink: 0,
+            opacity: loaded ? 1 : 0,
+            animation: loaded ? "fadeIn 0.8s ease 0.2s both" : "none",
+          }}>
+            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=800&q=80"
+              alt="Adventure" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <div style={{
+              position: "absolute", bottom: "20px", left: "20px", right: "20px",
+              background: "rgba(255,255,255,0.92)", backdropFilter: "blur(12px)",
+              borderRadius: "14px", padding: "16px 20px",
+              display: "flex", alignItems: "center", gap: "12px",
+            }}>
+              <span style={{ fontSize: "24px" }}>🏔️</span>
+              <div>
+                <div style={{
+                  fontFamily: "var(--display)", fontSize: "13px", fontWeight: 600, color: "var(--text)",
+                }}>The world is for everyone</div>
+                <div style={{
+                  fontFamily: "var(--sans)", fontSize: "12px", fontWeight: 300, color: "var(--muted)",
+                }}>Big adventures, smart budgets</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ MARQUEE ══ */}
+      <div className="marquee-wrap">
+        <div className="marquee-track">
+          {[...Array(3)].map((_, i) => (
+            <span key={i} style={{
+              fontFamily: "var(--display)", fontSize: "11px", fontWeight: 600,
+              letterSpacing: "3px", textTransform: "uppercase",
+              color: "var(--blue)", opacity: 0.5, paddingRight: "48px",
+            }}>
+              Hiking ✦ Museums ✦ Street Food ✦ F1 Races ✦ Cycling ✦ Budget Travel ✦ Solo Adventures ✦ Culture ✦ Good Vibes ✦&nbsp;
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ══ ACTIVITIES ══ */}
+      <section id="activities" className="sec" style={{ padding: "72px 40px", background: "var(--blue-light)" }}>
+        <div style={{ maxWidth: "1160px", margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: "36px" }}>
+            <div className="label" style={{ color: "var(--blue)", marginBottom: "12px" }}>What we're about</div>
+            <h2 style={{
+              fontFamily: "var(--display)", fontSize: "clamp(26px, 3.5vw, 36px)",
+              fontWeight: 700, color: "var(--text)",
+            }}>We travel for the <em style={{ fontStyle: "italic", color: "var(--blue)" }}>experiences</em></h2>
+          </div>
+          <div className="activities-grid" style={{
+            display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "14px",
+            maxWidth: "800px", margin: "0 auto",
+          }}>
+            {activities.map((a) => (
+              <div key={a.name} className="activity-pill">
+                <span style={{ fontSize: "24px" }}>{a.icon}</span>
+                <div>
+                  <div style={{
+                    fontFamily: "var(--display)", fontSize: "14px", fontWeight: 600, color: "var(--text)",
+                  }}>{a.name}</div>
+                  <div style={{
+                    fontFamily: "var(--sans)", fontSize: "12px", fontWeight: 300, color: "var(--muted)",
+                  }}>{a.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ DESTINATIONS ══ */}
+      <section id="destinations" className="sec" style={{ padding: "80px 40px" }}>
+        <div style={{ maxWidth: "1160px", margin: "0 auto" }}>
+          <div style={{
+            display: "flex", justifyContent: "space-between", alignItems: "flex-end",
+            marginBottom: "40px", flexWrap: "wrap", gap: "16px",
+          }}>
+            <div>
+              <div className="label" style={{ color: "var(--blue)", marginBottom: "12px" }}>Explore</div>
+              <h2 style={{
+                fontFamily: "var(--display)", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700,
+              }}>
+                Where we've <span style={{ color: "var(--blue)" }}>been</span>
+              </h2>
+            </div>
+            <p style={{
+              fontFamily: "var(--sans)", fontSize: "14px", fontWeight: 300,
+              color: "var(--warm-gray)", maxWidth: "320px",
+            }}>
+              Real places, real tips, real budget breakdowns. No recycled listicles — just honest recommendations.
+            </p>
+          </div>
+
+          <div className="dest-grid" style={{
+            display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px",
+          }}>
+            {destinations.map((d, i) => (
+              <div key={d.region} className="dest-card"
+                onMouseEnter={() => setHoveredDest(i)}
+                onMouseLeave={() => setHoveredDest(null)}
+                style={{ height: "380px" }}
+              >
+                <img src={d.img} alt={d.region}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <div style={{
+                  position: "absolute", inset: 0,
+                  background: `linear-gradient(180deg, transparent 30%, ${d.color}dd 100%)`,
+                }} />
+                <div style={{
+                  position: "absolute", bottom: 0, left: 0, right: 0,
+                  padding: "24px 20px", color: "#fff",
+                }}>
+                  <div style={{
+                    fontFamily: "var(--display)", fontSize: "18px", fontWeight: 600,
+                    marginBottom: "4px",
+                  }}>{d.region}</div>
+                  <div style={{
+                    fontFamily: "var(--sans)", fontSize: "12px", fontWeight: 300,
+                    opacity: 0.85, marginBottom: "8px",
+                  }}>{d.vibe}</div>
+                  <div style={{
+                    fontFamily: "var(--sans)", fontSize: "11px", fontWeight: 400,
+                    opacity: hoveredDest === i ? 0.8 : 0,
+                    maxHeight: hoveredDest === i ? "40px" : "0",
+                    overflow: "hidden",
+                    transition: "all 0.4s ease",
+                  }}>
+                    {d.places.join(" · ")}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ BLOG ══ */}
+      <section id="guides" className="sec" style={{ padding: "80px 40px", background: "#F8FAFF" }}>
+        <div style={{ maxWidth: "1160px", margin: "0 auto" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "36px", flexWrap: "wrap", gap: "16px" }}>
+            <div>
+              <div className="label" style={{ color: "var(--blue)", marginBottom: "12px" }}>From the blog</div>
+              <h2 style={{
+                fontFamily: "var(--display)", fontSize: "clamp(28px, 3.5vw, 36px)", fontWeight: 700,
+              }}>Guides, stories & real talk</h2>
+            </div>
+            <button className="btn-secondary" style={{ fontSize: "12px", padding: "10px 24px" }}>
+              View All Posts →
+            </button>
+          </div>
+
+          <div className="blog-grid" style={{
+            display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "16px",
+          }}>
+            {blogPosts.slice(0, 3).map((post, i) => (
+              <div key={i} className="blog-card">
+                <div style={{ fontSize: "28px", marginBottom: "14px" }}>{post.icon}</div>
+                <div style={{ display: "flex", gap: "12px", marginBottom: "10px", alignItems: "center" }}>
+                  <span style={{
+                    fontFamily: "var(--display)", fontSize: "10px", fontWeight: 600,
+                    letterSpacing: "1.5px", textTransform: "uppercase",
+                    color: "#fff", background: "var(--blue)", padding: "4px 10px",
+                    borderRadius: "50px",
+                  }}>{post.cat}</span>
+                  <span style={{
+                    fontFamily: "var(--sans)", fontSize: "11px", color: "var(--muted)",
+                  }}>{post.time}</span>
+                </div>
+                <h3 style={{
+                  fontFamily: "var(--serif)", fontSize: "16px", fontWeight: 600,
+                  lineHeight: 1.4, color: "var(--text)", marginBottom: "12px",
+                }}>{post.title}</h3>
+                <span className="blog-read" style={{
+                  fontFamily: "var(--sans)", fontSize: "13px", fontWeight: 500,
+                  color: "var(--muted)", transition: "color 0.3s",
+                }}>Read more →</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="blog-extra" style={{ marginTop: "16px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
+            {blogPosts.slice(3).map((post, i) => (
+              <div key={i} className="blog-card" style={{ flex: 1, minWidth: "280px", display: "flex", gap: "16px", alignItems: "center" }}>
+                <span style={{ fontSize: "28px" }}>{post.icon}</span>
+                <div>
+                  <h3 style={{
+                    fontFamily: "var(--serif)", fontSize: "15px", fontWeight: 600,
+                    lineHeight: 1.3, color: "var(--text)", marginBottom: "4px",
+                  }}>{post.title}</h3>
+                  <span style={{
+                    fontFamily: "var(--sans)", fontSize: "11px", color: "var(--muted)",
+                  }}>{post.cat} · {post.time}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ ABOUT ══ */}
+      <section id="about" className="sec" style={{ padding: "80px 40px" }}>
+        <div className="about-layout" style={{
+          maxWidth: "1100px", margin: "0 auto",
+          display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: "48px", alignItems: "center",
+        }}>
+          <div style={{
+            height: "420px", borderRadius: "20px", overflow: "hidden",
+            position: "relative",
+          }}>
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=700&q=80"
+              alt="Hiking adventure" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <div style={{
+              position: "absolute", bottom: "16px", left: "16px",
+              background: "rgba(255,255,255,0.92)", backdropFilter: "blur(10px)",
+              borderRadius: "12px", padding: "12px 18px",
+              display: "flex", alignItems: "center", gap: "10px",
+            }}>
+              <span style={{ fontSize: "20px" }}>🌉</span>
+              <div style={{
+                fontFamily: "var(--display)", fontSize: "12px", fontWeight: 600, color: "var(--text)",
+              }}>Based in San Francisco</div>
+            </div>
+          </div>
+
+          <div>
+            <div className="label" style={{ color: "var(--blue)", marginBottom: "12px" }}>About Laagan</div>
+            <h2 style={{
+              fontFamily: "var(--display)", fontSize: "clamp(26px, 3vw, 34px)",
+              fontWeight: 700, marginBottom: "20px", lineHeight: 1.2,
+            }}>
+              Good food. Long hikes.<br />
+              <span style={{ color: "var(--blue)" }}>Trips that mean something.</span>
+            </h2>
+            <div style={{
+              fontFamily: "var(--sans)", fontSize: "15px", fontWeight: 300,
+              lineHeight: 1.8, color: "var(--warm-gray)",
+              display: "flex", flexDirection: "column", gap: "14px",
+            }}>
+              <p>
+                Laagan started because I kept getting the same question from friends: 
+                "How do you travel so much without spending a fortune?" The answer was never a secret — 
+                it's research, flexibility, and knowing where to look.
+              </p>
+              <p>
+                So I started writing it all down. The budget breakdowns. The hole-in-the-wall 
+                restaurants. The trails worth waking up early for. The neighborhoods that don't 
+                show up on the first page of Google.
+              </p>
+              <p>
+                This is a space for anyone who believes the world is worth seeing — 
+                whether you've got a backpacker budget or a little more to play with. 
+                Everyone's welcome. Let's laag.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ COMMUNITY ══ */}
+      <section id="community" className="sec" style={{
+        padding: "80px 40px",
+        background: "linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 60%, var(--teal) 100%)",
+        color: "#fff",
+        textAlign: "center",
+      }}>
+        <div style={{ maxWidth: "600px", margin: "0 auto" }}>
+          <div style={{ fontSize: "36px", marginBottom: "16px" }}>🌍</div>
+          <h2 style={{
+            fontFamily: "var(--display)", fontSize: "clamp(28px, 4vw, 40px)",
+            fontWeight: 700, marginBottom: "8px",
+          }}>
+            Tara, let's laag!
+          </h2>
+          <p style={{
+            fontFamily: "var(--serif)", fontSize: "16px", fontWeight: 300,
+            fontStyle: "italic", color: "rgba(255,255,255,0.6)", marginBottom: "20px",
+          }}>
+            (that means "let's go explore" — and yes, you're invited)
+          </p>
+          <p style={{
+            fontFamily: "var(--sans)", fontSize: "15px", fontWeight: 300,
+            lineHeight: 1.7, color: "rgba(255,255,255,0.75)", marginBottom: "32px",
+          }}>
+            Join a growing community of travelers who share tips, budget hacks, 
+            food finds, and stories from the road. New guides drop regularly. No spam, no fluff.
+          </p>
+
+          {joined ? (
+            <div style={{
+              fontFamily: "var(--sans)", fontSize: "15px", fontWeight: 500,
+              animation: "fadeUp 0.4s ease both",
+            }}>
+              ✦ Welcome to the laagan fam! Check your inbox.
+            </div>
+          ) : (
+            <div className="email-row" style={{ display: "flex", gap: "10px", justifyContent: "center" }}>
+              <input
+                className="email-input"
+                style={{
+                  background: "rgba(255,255,255,0.12)",
+                  borderColor: "rgba(255,255,255,0.25)",
+                  color: "#fff",
+                }}
+                placeholder="Your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button style={{
+                fontFamily: "var(--display)", fontSize: "13px", fontWeight: 600,
+                padding: "14px 28px", background: "#fff", color: "var(--blue)",
+                border: "none", borderRadius: "50px", cursor: "pointer",
+                transition: "all 0.3s",
+              }}
+                onMouseEnter={(e) => e.target.style.transform = "translateY(-2px)"}
+                onMouseLeave={(e) => e.target.style.transform = "translateY(0)"}
+                onClick={() => { if(email.includes("@")) { setJoined(true); setEmail(""); } }}
+              >
+                Join Free
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ══ FOOTER ══ */}
+      <footer style={{ padding: "48px 40px 28px", background: "#F8FAFF" }}>
+        <div className="footer-cols" style={{
+          maxWidth: "1100px", margin: "0 auto",
+          display: "grid", gridTemplateColumns: "2.5fr 1fr 1fr 1fr", gap: "40px",
+          paddingBottom: "36px", borderBottom: "1px solid rgba(21,101,192,0.08)",
+        }}>
+          <div>
+            <div className="logo-text" style={{ fontSize: "18px", marginBottom: "10px" }}>
+              laagan<span>.</span>
+            </div>
+            <p style={{
+              fontFamily: "var(--sans)", fontSize: "13px", fontWeight: 300,
+              color: "var(--muted)", lineHeight: 1.6, maxWidth: "260px",
+            }}>
+              A travel community for the curious. Real tips, honest budgets, 
+              and stories from someone who's actually been there.
+            </p>
+          </div>
+          {[
+            { title: "Explore", links: ["Destinations", "Blog", "City Guides", "F1 Travel"] },
+            { title: "Community", links: ["Join the Newsletter", "About", "Contact"] },
+            { title: "Connect", links: ["Pinterest", "Email", "RSS"] },
+          ].map(col => (
+            <div key={col.title}>
+              <div style={{
+                fontFamily: "var(--display)", fontSize: "11px", fontWeight: 700,
+                letterSpacing: "2px", textTransform: "uppercase",
+                color: "var(--blue)", marginBottom: "14px",
+              }}>{col.title}</div>
+              {col.links.map(link => (
+                <div key={link} style={{
+                  fontFamily: "var(--sans)", fontSize: "13px", fontWeight: 300,
+                  color: "var(--muted)", marginBottom: "8px", cursor: "pointer",
+                  transition: "color 0.2s",
+                }}>{link}</div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div style={{
+          maxWidth: "1100px", margin: "0 auto", paddingTop: "16px",
+          display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "8px",
+          fontFamily: "var(--sans)", fontSize: "11px", color: "#C0C3CE",
+        }}>
+          <span>© 2026 Laagan. Made with ♥ from SF.</span>
+          <span>Privacy · Terms</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
